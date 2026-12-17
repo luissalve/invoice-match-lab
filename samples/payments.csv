@@ -1,0 +1,11 @@
+id,account,currency,amount,reference
+PAY-701,Juniper Press,EUR,365.90,
+PAY-702,Marlin Foods,USD,800.00,INV-1403
+PAY-703,Plume Paper,USD,750.00,INV-1404
+PAY-704,Harbor Works,USD,1045.50,INV-1401
+PAY-705,Elm Studio,CAD,2140.00,INV-1407
+PAY-706,Elm Studio,CAD,2140.00,INV-1407
+PAY-707,Shoreline Labs,USD,12400.00,INV-1406
+PAY-708,Bay & Co,USD,1250.00,INV-1499
+PAY-709,Northwind Textiles,EUR,980.25,INV-1408
+PAY-709,Northwind Textiles,EUR,980.25,INV-1408

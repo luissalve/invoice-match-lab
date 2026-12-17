@@ -1,0 +1,33 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check the published report against the sample inputs
+        run: |
+          python reconcile.py
+          cmp index.html out/report.html
+      - name: Run tests and report coverage
+        run: |
+          python -m unittest -v test_reconcile.MatchTests
+          stdlib=$(python -c 'import sysconfig; print(sysconfig.get_path("stdlib"))')
+          python -m trace --count --summary --coverdir out/coverage --ignore-dir "$stdlib" test_reconcile.py -v
