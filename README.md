@@ -9,7 +9,7 @@
   <a href="./test_reconcile.py">Tests</a>
 </p>
 
-Juniper Press pays EUR 365.90 without an invoice number. Two open invoices have that exact balance. Which one should close? The report shows both candidates and asks the reviewer to confirm the reference with the payer.
+This Python matcher evaluates a batch of payments before proposing invoice matches. When payments compete for the same invoice, the matcher sends the conflict to review. Processing order cannot determine which payment gets the match.
 
 [![The report explains why five payments need review and shows the three proposed matches.](./assets/preview.png)](https://luissalve.github.io/invoice-match-lab/)
 
